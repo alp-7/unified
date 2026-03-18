@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meine Kurse - FIBS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: #f8fafc;
+            min-height: 100vh;
+        }
+
+        /* Hero Banner */
+        .mk-hero {
+            background: linear-gradient(135deg, rgba(0, 60, 129, 0.85) 0%, rgba(0, 80, 160, 0.95) 100%);
+            color: white;
+            padding: 8rem 0 3rem;
+            text-align: center;
+        }
+        .mk-hero h1 {
+            font-size: 2.8rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .mk-hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Stats Bar */
+        .mk-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        .mk-stat {
+            text-align: center;
+        }
+        .mk-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+        }
+        .mk-stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Back Link */
+        .mk-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+            transition: color 0.2s;
+        }
+        .mk-back:hover {
+            color: #fff;
+        }
+
+        /* Main Content Area */
+        .mk-content {
+            padding: 2.5rem 0 4rem;
+        }
+
+        /* Category */
+        .mk-category {
+            margin-bottom: 2.5rem;
+        }
+        .mk-cat-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 2px solid #003c81;
+        }
+        .mk-cat-header.praesenz {
+            border-color: #003c81;
+        }
+        .mk-cat-icon {
+            font-size: 1.3rem;
+        }
+        .mk-cat-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #003c81;
+            margin: 0;
+        }
+        .mk-cat-header.praesenz .mk-cat-title {
+            color: #003c81;
+        }
+
+        /* Course Card */
+        .mk-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 0.75rem;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+        .mk-card:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border-color: #cbd5e1;
+        }
+
+        .mk-card-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .mk-card-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .mk-card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin: 0 0 0.2rem;
+        }
+        .mk-card-desc {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        /* Progress Bar */
+        .mk-progress {
+            margin-top: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .mk-progress-bar {
+            flex: 1;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            max-width: 200px;
+        }
+        .mk-progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        .mk-progress-fill.blue { background: #003c81; }
+        .mk-progress-fill.green { background: #28a745; }
+        .mk-progress-label {
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* Status badges */
+        .mk-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .mk-status.done {
+            background: #d4edda;
+            color: #155724;
+        }
+        .mk-status.upcoming {
+            background: #e6ecf2;
+            color: #003c81;
+        }
+
+        /* Actions */
+        .mk-card-actions {
+            display: grid;
+            grid-template-columns: auto auto auto;
+            align-items: center;
+            gap: 0.6rem;
+            flex-shrink: 0;
+            justify-items: center;
+        }
+
+        .mk-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.45rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1.5px solid;
+            transition: background 0.2s, border-color 0.2s;
+            white-space: nowrap;
+            font-family: 'Roboto', sans-serif;
+        }
+        .mk-btn-primary {
+            background: #003c81;
+            color: #fff;
+            border-color: #003c81;
+        }
+        .mk-btn-primary:hover {
+            background: #002d63;
+        }
+        .mk-btn-green {
+            background: #28a745;
+            color: #fff;
+            border-color: #28a745;
+        }
+        .mk-btn-cert {
+            background: rgba(76,175,80,0.08);
+            color: #388e3c;
+            border-color: rgba(76,175,80,0.3);
+        }
+        .mk-btn-cert:hover {
+            background: rgba(76,175,80,0.15);
+        }
+
+        .mk-details-toggle {
+            background: none;
+            border: none;
+            color: #003c81;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-decoration: underline;
+            font-family: 'Roboto', sans-serif;
+            padding: 0;
+        }
+
+        /* Expandable details */
+        .mk-details {
+            display: none;
+            padding: 1rem 0 0;
+            margin-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: #475569;
+        }
+        .mk-card.expanded .mk-details {
+            display: block;
+        }
+        .mk-details strong {
+            color: #1a202c;
+        }
+        .mk-details ul {
+            margin: 0.3rem 0 0.8rem 1.2rem;
+            padding: 0;
+        }
+        .mk-details li {
+            margin-bottom: 0.15rem;
+        }
+
+        /* Download All Button */
+        .mk-download-all {
+            text-align: center;
+            padding: 2rem 0 0;
+            margin-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        .mk-download-all-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: 2px solid #003c81;
+            background: #003c81;
+            color: #fff;
+            font-family: 'Roboto', sans-serif;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .mk-download-all-btn:hover {
+            background: #002d61;
+            box-shadow: 0 4px 16px rgba(0,60,129,0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mk-hero h1 { font-size: 2rem; }
+            .mk-stats { gap: 1.5rem; }
+            .mk-stat-value { font-size: 1.5rem; }
+            .mk-card-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .mk-card-actions {
+                margin-top: 0.8rem;
+                width: 100%;
+                grid-template-columns: auto auto auto;
+                justify-items: start;
+            }
+            .mk-progress-bar {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Logo -->
+    <div class="floating-logo" onclick="window.location.href='index.html'">
+        <img src="https://fibs.alp.dillingen.de/_assets/df8ce80b0eb08e1269d1391b058da758/Images/fibs-logo.svg" alt="FIBS Logo" class="logo-img">
+    </div>
+
+    <!-- Floating Profile Button -->
+    <div class="floating-profile-container" id="profile-container">
+        <button class="floating-profile" id="profile-btn" onclick="toggleProfileMenu()">&#128100;</button>
+        <div class="profile-dropdown" id="profile-dropdown" style="display: none;">
+            <div class="profile-menu-item">Profil</div>
+            <div class="profile-menu-item">Einstellungen</div>
+            <div class="profile-menu-item">Daten</div>
+            <div class="profile-menu-divider"></div>
+            <div class="profile-menu-item logout" onclick="logout()">Abmelden</div>
+        </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="mk-hero">
+        <div class="container">
+            <a href="index.html" class="mk-back">&#8592; Zur Startseite</a>
+            <h1>Meine Kurse</h1>
+            <p>Ihre gebuchten Fortbildungen, Lernfortschritte und Zertifikate</p>
+        </div>
+    </section>
+
+    <main class="main-content" style="display:block;">
+        <div class="mk-content">
+            <div class="container">
+
+                <!-- Online-Kurse -->
+                <div class="mk-category">
+                    <div class="mk-cat-header">
+                        <span class="mk-cat-icon">&#128187;</span>
+                        <h2 class="mk-cat-title">Meine Online-Kurse</h2>
+                    </div>
+
+                    <!-- Kurs 1: 75% -->
+                    <div class="mk-card" id="mk-tabelle">
+                        <div class="mk-card-row">
+                            <div class="mk-card-info">
+                                <h3 class="mk-card-title">Grundlagen der Tabellenkalkulation</h3>
+                                <p class="mk-card-desc">Formeln, Diagramme und Datenanalyse f&uuml;r den Schulalltag</p>
+                                <div class="mk-progress">
+                                    <div class="mk-progress-bar"><div class="mk-progress-fill blue" style="width:75%"></div></div>
+                                    <span class="mk-progress-label">75 %</span>
+                                </div>
+                            </div>
+                            <div class="mk-card-actions">
+                                <button class="mk-details-toggle" onclick="toggleMK('tabelle')"><span id="mk-txt-tabelle">Details</span> <span id="mk-arr-tabelle">&#9660;</span></button>
+                                <span></span>
+                                <a href="https://lernplattform.alp.dillingen.de/course/view.php?id=1117" target="_blank" class="mk-btn mk-btn-primary">Zum Kurs</a>
+                            </div>
+                        </div>
+                        <div class="mk-details" id="mk-det-tabelle">
+                            <strong>Kursinhalt:</strong><br>
+                            Lernen Sie die wichtigsten Funktionen von Excel und anderen Tabellenkalkulationsprogrammen kennen. Von einfachen Formeln bis hin zu komplexen Diagrammen.<br><br>
+                            <strong>Lernziele:</strong>
+                            <ul>
+                                <li>Sichere Anwendung von Formeln und Funktionen</li>
+                                <li>Erstellung aussagekr&auml;ftiger Diagramme</li>
+                                <li>Datenanalyse f&uuml;r Noten und Statistiken</li>
+                            </ul>
+                            <strong>Kursdauer:</strong> 8 Stunden Selbststudium<br>
+                            <strong>Anbieter:</strong> ALP Dillingen
+                        </div>
+                    </div>
+
+                    <!-- Kurs 2: 40% -->
+                    <div class="mk-card" id="mk-lernplattform">
+                        <div class="mk-card-row">
+                            <div class="mk-card-info">
+                                <h3 class="mk-card-title">Lernplattformen f&uuml;r Einsteiger</h3>
+                                <p class="mk-card-desc">Kurse erstellen, Materialien bereitstellen, Sch&uuml;lerfortschritte verfolgen</p>
+                                <div class="mk-progress">
+                                    <div class="mk-progress-bar"><div class="mk-progress-fill blue" style="width:40%"></div></div>
+                                    <span class="mk-progress-label">40 %</span>
+                                </div>
+                            </div>
+                            <div class="mk-card-actions">
+                                <button class="mk-details-toggle" onclick="toggleMK('lernplattform')"><span id="mk-txt-lernplattform">Details</span> <span id="mk-arr-lernplattform">&#9660;</span></button>
+                                <span></span>
+                                <a href="https://lernplattform.alp.dillingen.de/course/view.php?id=1117" target="_blank" class="mk-btn mk-btn-primary">Zum Kurs</a>
+                            </div>
+                        </div>
+                        <div class="mk-details" id="mk-det-lernplattform">
+                            <strong>Kursinhalt:</strong><br>
+                            Entdecken Sie die M&ouml;glichkeiten digitaler Lernplattformen f&uuml;r den modernen Unterricht. Von der Kurserstellung bis zur Sch&uuml;lerverwaltung.<br><br>
+                            <strong>Lernziele:</strong>
+                            <ul>
+                                <li>Eigene Online-Kurse erstellen und verwalten</li>
+                                <li>Interaktive Lernmaterialien entwickeln</li>
+                                <li>Sch&uuml;lerfortschritte digital verfolgen</li>
+                            </ul>
+                            <strong>Kursdauer:</strong> 6 Stunden mit praktischen &Uuml;bungen<br>
+                            <strong>Anbieter:</strong> ALP Dillingen
+                        </div>
+                    </div>
+
+                    <!-- Kurs 3: Abgeschlossen + Zertifikat -->
+                    <div class="mk-card" id="mk-ki">
+                        <div class="mk-card-row">
+                            <div class="mk-card-info">
+                                <h3 class="mk-card-title">K&uuml;nstliche Intelligenz im Unterricht</h3>
+                                <p class="mk-card-desc">KI-Tools sinnvoll und verantwortlich einsetzen</p>
+                                <div class="mk-progress">
+                                    <div class="mk-progress-bar"><div class="mk-progress-fill green" style="width:100%"></div></div>
+                                    <span class="mk-status done">&#10003; Abgeschlossen</span>
+                                </div>
+                            </div>
+                            <div class="mk-card-actions">
+                                <button class="mk-details-toggle" onclick="toggleMK('ki')"><span id="mk-txt-ki">Details</span> <span id="mk-arr-ki">&#9660;</span></button>
+                                <a href="#" class="mk-btn mk-btn-cert" onclick="event.preventDefault(); downloadCert('KI_im_Unterricht')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Zertifikat</a>
+                                <a href="https://lernplattform.alp.dillingen.de/course/view.php?id=1117" target="_blank" class="mk-btn mk-btn-primary">Zum Kurs</a>
+                            </div>
+                        </div>
+                        <div class="mk-details" id="mk-det-ki">
+                            <strong>Kursinhalt:</strong><br>
+                            Ein umfassender Kurs &uuml;ber den verantwortungsvollen Einsatz von K&uuml;nstlicher Intelligenz im Bildungsbereich.<br><br>
+                            <strong>Abgeschlossene Lernziele:</strong>
+                            <ul>
+                                <li>Verstehen von KI-Grundlagen und -grenzen</li>
+                                <li>Praktische Anwendung von KI-Tools im Unterricht</li>
+                                <li>Ethische Aspekte und Datenschutz</li>
+                            </ul>
+                            <strong>Kursbewertung:</strong> 98 % &ndash; Hervorragend abgeschlossen!<br>
+                            <strong>Zertifikat:</strong> Steht zum Download bereit<br>
+                            <strong>Anbieter:</strong> ALP Dillingen
+                        </div>
+                    </div>
+
+                    <!-- Kurs 4: Abgeschlossen + Zertifikat -->
+                    <div class="mk-card" id="mk-medienrecht">
+                        <div class="mk-card-row">
+                            <div class="mk-card-info">
+                                <h3 class="mk-card-title">Medienrecht f&uuml;r Lehrkr&auml;fte</h3>
+                                <p class="mk-card-desc">Urheberrecht, Datenschutz und Pers&ouml;nlichkeitsrechte im Schulalltag</p>
+                                <div class="mk-progress">
+                                    <div class="mk-progress-bar"><div class="mk-progress-fill green" style="width:100%"></div></div>
+                                    <span class="mk-status done">&#10003; Abgeschlossen</span>
+                                </div>
+                            </div>
+                            <div class="mk-card-actions">
+                                <button class="mk-details-toggle" onclick="toggleMK('medienrecht')"><span id="mk-txt-medienrecht">Details</span> <span id="mk-arr-medienrecht">&#9660;</span></button>
+                                <a href="#" class="mk-btn mk-btn-cert" onclick="event.preventDefault(); downloadCert('Medienrecht')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Zertifikat</a>
+                                <a href="https://lernplattform.alp.dillingen.de/course/view.php?id=1117" target="_blank" class="mk-btn mk-btn-primary">Zum Kurs</a>
+                            </div>
+                        </div>
+                        <div class="mk-details" id="mk-det-medienrecht">
+                            <strong>Kursinhalt:</strong><br>
+                            Praxisnahe Einf&uuml;hrung in die rechtlichen Rahmenbedingungen bei der Nutzung digitaler Medien in der Schule.<br><br>
+                            <strong>Abgeschlossene Lernziele:</strong>
+                            <ul>
+                                <li>Urheberrechtlich sicherer Einsatz von Materialien</li>
+                                <li>Datenschutzkonformer Umgang mit Sch&uuml;lerdaten</li>
+                                <li>Recht am eigenen Bild im schulischen Kontext</li>
+                            </ul>
+                            <strong>Kursbewertung:</strong> 92 %<br>
+                            <strong>Zertifikat:</strong> Steht zum Download bereit<br>
+                            <strong>Anbieter:</strong> ALP Dillingen
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pr&auml;senz-Fortbildungen -->
+                <div class="mk-category">
+                    <div class="mk-cat-header praesenz">
+                        <span class="mk-cat-icon">&#127979;</span>
+                        <h2 class="mk-cat-title">Meine Pr&auml;senz-Fortbildungen</h2>
+                    </div>
+
+                    <div class="mk-card" id="mk-robotik">
+                        <div class="mk-card-row">
+                            <div class="mk-card-info">
+                                <h3 class="mk-card-title">Robotik in der Grundschule</h3>
+                                <p class="mk-card-desc">Hands-On Workshop mit Robotik-Sets</p>
+                                <div class="mk-progress">
+                                    <span class="mk-status upcoming">18.08.2025 &middot; ALP Dillingen</span>
+                                </div>
+                            </div>
+                            <div class="mk-card-actions">
+                                <button class="mk-details-toggle" onclick="toggleMK('robotik')"><span id="mk-txt-robotik">Details</span> <span id="mk-arr-robotik">&#9660;</span></button>
+                                <a href="#" class="mk-btn mk-btn-cert" onclick="event.preventDefault(); downloadCert('Robotik_Grundschule')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Zertifikat</a>
+                                <span class="mk-status done">Abgeschlossen &#10003;</span>
+                            </div>
+                        </div>
+                        <div class="mk-details" id="mk-det-robotik">
+                            <strong>Termin:</strong> 18.08.2025, 09:00&ndash;16:00 Uhr<br>
+                            <strong>Ort:</strong> ALP Dillingen, Raum A.1.12<br>
+                            <strong>Zielgruppe:</strong> Lehrkr&auml;fte der Grundschule<br><br>
+                            <strong>Inhalte:</strong>
+                            <ul>
+                                <li>Einf&uuml;hrung in die Robotik-P&auml;dagogik</li>
+                                <li>Hands-On mit verschiedenen Robotik-Sets</li>
+                                <li>Programmierung mit visuellen Sprachen</li>
+                                <li>Unterrichtsbeispiele und Materialien</li>
+                            </ul>
+                            <strong>Mitzubringen:</strong> Laptop oder Tablet<br>
+                            <strong>Referent:</strong> Dr. Maria Schneider (TU M&uuml;nchen)<br>
+                            <strong>Teilnehmerzahl:</strong> Max. 16 Personen
+                        </div>
+                    </div>
+
+                    <div class="mk-card" id="mk-musik">
+                        <div class="mk-card-row">
+                            <div class="mk-card-info">
+                                <h3 class="mk-card-title">Digitale Musikproduktion im Unterricht</h3>
+                                <p class="mk-card-desc">Musik digital erstellen und bearbeiten</p>
+                                <div class="mk-progress">
+                                    <span class="mk-status upcoming">02.09.2025 &middot; Augsburg</span>
+                                </div>
+                            </div>
+                            <div class="mk-card-actions">
+                                <button class="mk-details-toggle" onclick="toggleMK('musik')"><span id="mk-txt-musik">Details</span> <span id="mk-arr-musik">&#9660;</span></button>
+                                <a href="#" class="mk-btn mk-btn-cert" onclick="event.preventDefault(); downloadCert('Digitale_Musikproduktion')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Zertifikat</a>
+                                <span class="mk-status done">Abgeschlossen &#10003;</span>
+                            </div>
+                        </div>
+                        <div class="mk-details" id="mk-det-musik">
+                            <strong>Termin:</strong> 02.09.2025, 14:00&ndash;18:00 Uhr<br>
+                            <strong>Ort:</strong> Gymnasium Augsburg, Musiksaal<br>
+                            <strong>Zielgruppe:</strong> Musiklehrkr&auml;fte aller Schularten<br><br>
+                            <strong>Inhalte:</strong>
+                            <ul>
+                                <li>Einf&uuml;hrung in GarageBand und Audacity</li>
+                                <li>Aufnahmetechniken im Klassenzimmer</li>
+                                <li>Kollaborative Musikprojekte</li>
+                                <li>Rechtliche Aspekte bei Musikaufnahmen</li>
+                            </ul>
+                            <strong>Mitzubringen:</strong> Kopfh&ouml;rer<br>
+                            <strong>Referent:</strong> Thomas Weber (Musikp&auml;dagoge)<br>
+                            <strong>Teilnehmerzahl:</strong> Max. 12 Personen
+                        </div>
+                    </div>
+
+                    <div class="mk-card" id="mk-mathe">
+                        <div class="mk-card-row">
+                            <div class="mk-card-info">
+                                <h3 class="mk-card-title">Mathematik mit Tablet-Apps</h3>
+                                <p class="mk-card-desc">Apps und digitale Werkzeuge f&uuml;r Mathematikunterricht</p>
+                                <div class="mk-progress">
+                                    <span class="mk-status upcoming">15.09.2025 &middot; N&uuml;rnberg</span>
+                                </div>
+                            </div>
+                            <div class="mk-card-actions">
+                                <button class="mk-details-toggle" onclick="toggleMK('mathe')"><span id="mk-txt-mathe">Details</span> <span id="mk-arr-mathe">&#9660;</span></button>
+                                <a href="#" class="mk-btn mk-btn-cert" onclick="event.preventDefault(); downloadCert('Mathematik_Tablet_Apps')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Zertifikat</a>
+                                <span class="mk-status done">Abgeschlossen &#10003;</span>
+                            </div>
+                        </div>
+                        <div class="mk-details" id="mk-det-mathe">
+                            <strong>Termin:</strong> 15.09.2025, 10:00&ndash;16:00 Uhr<br>
+                            <strong>Ort:</strong> Regierung von Mittelfranken, N&uuml;rnberg<br>
+                            <strong>Zielgruppe:</strong> Mathematiklehrkr&auml;fte Sek I/II<br><br>
+                            <strong>Inhalte:</strong>
+                            <ul>
+                                <li>GeoGebra f&uuml;r den Unterricht</li>
+                                <li>Funktionsplotter und dynamische Geometrie</li>
+                                <li>Augmented Reality in der Mathematik</li>
+                                <li>Digitale Lernkontrollen erstellen</li>
+                            </ul>
+                            <strong>Mitzubringen:</strong> Tablet (iOS/Android)<br>
+                            <strong>Referentin:</strong> Prof. Dr. Lisa M&uuml;ller (FAU)<br>
+                            <strong>Teilnehmerzahl:</strong> Max. 20 Personen
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download All Certificates -->
+                <div class="mk-download-all">
+                    <button class="mk-download-all-btn" onclick="downloadAllCerts()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Alle erhaltenen Zertifikate herunterladen
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>FIBS - Fortbildungsportal</h4>
+                    <p>Akademie f&uuml;r Lehrerfortbildung und Personalf&uuml;hrung Dillingen</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="#">Impressum</a></li>
+                        <li><a href="#">Datenschutz</a></li>
+                        <li><a href="#">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontakt</h4>
+                    <p>Akademie f&uuml;r Lehrerfortbildung<br>
+                    und Personalf&uuml;hrung Dillingen<br>
+                    Kardinal-von-Waldburg-Stra&szlig;e 6-7<br>
+                    89407 Dillingen a.d. Donau</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle details
+        function toggleMK(id) {
+            const card = document.getElementById('mk-' + id);
+            const txt = document.getElementById('mk-txt-' + id);
+            const arr = document.getElementById('mk-arr-' + id);
+            if (card.classList.contains('expanded')) {
+                card.classList.remove('expanded');
+                txt.textContent = 'Details';
+                arr.innerHTML = '&#9660;';
+            } else {
+                card.classList.add('expanded');
+                txt.textContent = 'Zuklappen';
+                arr.innerHTML = '&#9650;';
+            }
+        }
+
+        // Simulated certificate download
+        function downloadCert(name) {
+            const el = document.createElement('a');
+            el.style.display = 'none';
+            el.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(
+                'ZERTIFIKAT\n\n' +
+                'Hiermit wird best\u00e4tigt, dass der/die Teilnehmer/in\n' +
+                'die Fortbildung "' + name.replace(/_/g, ' ') + '"\n' +
+                'erfolgreich abgeschlossen hat.\n\n' +
+                'Akademie f\u00fcr Lehrerfortbildung und Personalf\u00fchrung\n' +
+                'Dillingen a.d. Donau'
+            );
+            el.download = 'Zertifikat_' + name + '.txt';
+            document.body.appendChild(el);
+            el.click();
+            document.body.removeChild(el);
+        }
+
+        // Download all certificates
+        function downloadAllCerts() {
+            downloadCert('KI_im_Unterricht');
+            setTimeout(function() { downloadCert('Medienrecht'); }, 300);
+            setTimeout(function() { downloadCert('Robotik_Grundschule'); }, 600);
+            setTimeout(function() { downloadCert('Digitale_Musikproduktion'); }, 900);
+            setTimeout(function() { downloadCert('Mathematik_Tablet_Apps'); }, 1200);
+        }
+
+        // Profile menu
+        function toggleProfileMenu() {
+            const dd = document.getElementById('profile-dropdown');
+            dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function logout() {
+            localStorage.removeItem('fibs-logged-in');
+            localStorage.removeItem('fibs-username');
+            window.location.href = 'index.html';
+        }
+
+        // Auth check
+        document.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('fibs-logged-in') !== 'true') {
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Close dropdown on outside click
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.floating-profile-container')) {
+                document.getElementById('profile-dropdown').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

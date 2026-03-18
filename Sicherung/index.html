@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIBS - Fortbildung & Medien</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Floating UI Elements -->
+    <div class="floating-logo" onclick="goHome()">
+        <img src="https://fibs.alp.dillingen.de/_assets/df8ce80b0eb08e1269d1391b058da758/Images/fibs-logo.svg" alt="FIBS Logo" class="logo-img">
+    </div>
+
+    <!-- Floating Profile Button -->
+    <div class="floating-profile-container" id="profile-container" style="display: none;">
+        <button class="floating-profile" id="profile-btn" onclick="toggleProfileMenu()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#003c81" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <div class="profile-dropdown" id="profile-dropdown" style="display: none;">
+            <div class="profile-menu-item">Profil</div>
+            <div class="profile-menu-item">Einstellungen</div>
+            <div class="profile-menu-item">Daten</div>
+            <div class="profile-menu-divider"></div>
+            <div class="profile-menu-item logout" onclick="logout()">Abmelden</div>
+        </div>
+    </div>
+
+    <a href="meine-kurse.html" class="floating-login" id="meine-kurse-btn" style="display: none;">Meine Kurse</a>
+
+    <main class="main-content" id="main-content">
+        <!-- Video Hero Section -->
+        <section class="video-hero">
+            <div class="video-background">
+                <video autoplay muted loop playsinline>
+                    <source src="https://download.sodix.de/api/content/data/SODIX-0001129420.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <div class="container">
+                    <h1 class="hero-main-title">Schön, dass Sie da sind!</h1>
+                    <p class="hero-main-subtitle">Entdecken Sie das vielfältige Angebot der bayerischen Lehrkräftefortbildung</p>
+                    <div class="hero-cta" id="hero-cta">
+                        <button class="cta-primary" onclick="document.querySelector('.search-section').scrollIntoView({behavior: 'smooth'})">
+                            Jetzt Fortbildung finden
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Highlights -->
+        <section class="featured-highlights">
+            <div class="container">
+                <h2 class="section-title">Aktuelle Highlights</h2>
+                <div class="highlights-grid">
+                    <div class="highlight-card" onclick="window.open('https://fibs.alp.dillingen.de/themenseiten/musik/startseite','_blank')">
+                        <div class="highlight-image">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=300&fit=crop" alt="KI">
+                        </div>
+                        <div class="highlight-content">
+                            <h3>KI im Unterricht</h3>
+                            <p>Fortbildungen und Materialien rund um Künstliche Intelligenz</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-card" onclick="window.open('https://fibs.alp.dillingen.de/themenseiten/musik/startseite','_blank')">
+                        <div class="highlight-image">
+                            <img src="https://images.unsplash.com/photo-1474932430478-367dbb6832c1?w=400&h=300&fit=crop" alt="Lesen">
+                        </div>
+                        <div class="highlight-content">
+                            <h3>Leseförderung</h3>
+                            <p>Basiskompetenzen stärken – Materialien und Kurse</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-card" onclick="window.open('https://fibs.alp.dillingen.de/themenseiten/musik/startseite','_blank')">
+                        <div class="highlight-image">
+                            <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=400&h=300&fit=crop" alt="Digitale Schule">
+                        </div>
+                        <div class="highlight-content">
+                            <h3>Digitale Schule der Zukunft</h3>
+                            <p>1:1-Ausstattung pädagogisch sinnvoll einsetzen</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="container">
+                <h2 class="search-title">Finden Sie Ihre passende Fortbildung</h2>
+                <p class="search-subtitle">Nutzen Sie unsere Suchfunktionen und Filter für gezielte Ergebnisse</p>
+
+                <!-- Content Type Toggle -->
+                <div class="format-toggle">
+                    <button class="toggle-btn" data-type="fortbildungen">FORTBILDUNGEN</button>
+                    <button class="toggle-btn" data-type="alles">ALLES</button>
+                    <button class="toggle-btn" data-type="medien">MEDIEN</button>
+                </div>
+
+                <!-- Subfilter Section -->
+                <div class="subfilter-section" id="subfilter-section" style="display:none;"></div>
+
+                <!-- Search Field -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" placeholder="Suchen Sie nach Fortbildungen und Medien..." class="search-input" id="search-input">
+                        <button class="search-clear" id="search-clear" type="button" style="display:none;">&times;</button>
+                        <button class="search-btn" type="button">
+                            <span class="search-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#003c81" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results / Themenwelten Section -->
+        <section class="courses-section" id="courses-section">
+            <div class="container">
+                <!-- Themenwelten Header -->
+                <div class="themes-header" id="themes-header">
+                    <h2 class="themes-title">Themenwelten entdecken</h2>
+                    <p class="themes-subtitle">Stöbern Sie in unseren kuratierten Fortbildungsbereichen</p>
+                </div>
+
+                <!-- Filter Section (for Fortbildungen/Alles modes) -->
+                <div class="filter-section" id="filter-section" style="display: none;">
+                    <div class="filter-group" id="format-group" style="display: none;">
+                        <label for="format-filter">Format:</label>
+                        <select id="format-filter" class="filter-select">
+                            <option value="">Alle Formate</option>
+                            <option value="online">Online</option>
+                            <option value="praesenz">Präsenz</option>
+                            <option value="hybrid">Hybrid</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group" id="schulart-group">
+                        <label for="schulart-filter">Schulart:</label>
+                        <select id="schulart-filter" class="filter-select">
+                            <option value="">Alle Schularten</option>
+                            <option value="Gymnasium">Gymnasium</option>
+                            <option value="Realschule">Realschule</option>
+                            <option value="Mittel- / Hauptschule">Mittelschule</option>
+                            <option value="Grundschule">Grundschule</option>
+                            <option value="Berufsschule">Berufsschule</option>
+                            <option value="Fachoberschule">FOS/BOS</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group" id="thema-group">
+                        <label for="thema-filter">Themenbereich:</label>
+                        <select id="thema-filter" class="filter-select">
+                            <option value="">Alle Themen</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group" id="anbieter-group" style="display: none;">
+                        <label for="anbieter-filter">Anbieter:</label>
+                        <select id="anbieter-filter" class="filter-select">
+                            <option value="">Alle Anbieter</option>
+                            <option value="alp">ALP Dillingen</option>
+                            <option value="rlfb">RLFB</option>
+                            <option value="schilf">SCHILF</option>
+                            <option value="sonstige">Sonstige</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Mediathek Filter Area (for Medien mode) -->
+                <div class="media-filter-area hidden" id="media-filter-area">
+                    <div class="filter-chips" id="media-filter-chips"></div>
+                    <div class="filter-row">
+                        <div class="filter-dropdown" id="fd-typ">
+                            <button class="filter-btn" onclick="toggleMediaMenu('typ')">Medientyp <span class="arrow">&#9662;</span></button>
+                            <div class="filter-menu" id="menu-typ"></div>
+                        </div>
+                        <div class="filter-dropdown" id="fd-thema">
+                            <button class="filter-btn" onclick="toggleMediaMenu('thema')">Themenbereich <span class="arrow">&#9662;</span></button>
+                            <div class="filter-menu" id="menu-thema"></div>
+                        </div>
+                        <div class="filter-dropdown" id="fd-schulart-media">
+                            <button class="filter-btn" onclick="toggleMediaMenu('schulart')">Schulart <span class="arrow">&#9662;</span></button>
+                            <div class="filter-menu" id="menu-schulart"></div>
+                        </div>
+                        <div class="filter-dropdown" id="fd-lizenz">
+                            <button class="filter-btn" onclick="toggleMediaMenu('lizenz')">Lizenz <span class="arrow">&#9662;</span></button>
+                            <div class="filter-menu right" id="menu-lizenz"></div>
+                        </div>
+                        <span class="result-count" id="media-result-count"></span>
+                    </div>
+                </div>
+
+                <!-- Results Container -->
+                <div id="results-container">
+                    <!-- Dynamically filled by app.js -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Unsere Angebote -->
+    <section class="angebote-section">
+        <div class="container">
+            <h2 class="angebote-title">Unsere Angebote</h2>
+            <p class="angebote-subtitle">Weitere Dienste der ALP Dillingen</p>
+            <div class="angebote-grid">
+                <a href="https://ki.alp.dillingen.de/chat" target="_blank" class="angebote-card">
+                    <div class="angebote-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><line x1="10" y1="22" x2="14" y2="22"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+                    </div>
+                    <h3>ByLKI</h3>
+                    <p>Bayerische Lehrkräfte-KI - Ihr KI-Assistent für den Schulalltag</p>
+                </a>
+                <a href="https://alp-newsletter.alp.dillingen.de/web/1772130747027.html" target="_blank" class="angebote-card">
+                    <div class="angebote-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <h3>ALP-Online Newsletter</h3>
+                    <p>Aktuelle Fortbildungsangebote und Neuigkeiten direkt in Ihr Postfach</p>
+                </a>
+                <a href="https://fibs.alp.dillingen.de/fortbildungsnavigator" target="_blank" class="angebote-card">
+                    <div class="angebote-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                    </div>
+                    <h3>Fortbildungsnavigator</h3>
+                    <p>Finden Sie Schritt für Schritt die passende Fortbildung</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>FIBS - Fortbildungsportal</h4>
+                    <p>Akademie für Lehrerfortbildung und Personalführung Dillingen</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="#">Impressum</a></li>
+                        <li><a href="#">Datenschutz</a></li>
+                        <li><a href="#">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontakt</h4>
+                    <p>Akademie für Lehrerfortbildung<br>
+                    und Personalführung Dillingen<br>
+                    Kardinal-von-Waldburg-Straße 6-7<br>
+                    89407 Dillingen a.d. Donau</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Detail Overlay (Mediathek) -->
+    <div class="detail-overlay" id="detailOverlay" onclick="if(event.target===this)closeDetail()">
+        <div class="detail-panel">
+            <div class="detail-player">
+                <div class="play-btn"><svg width="28" height="28" viewBox="0 0 24 24" fill="#3F3F3E"><path d="M8 5v14l11-7z"/></svg></div>
+            </div>
+            <div class="detail-info">
+                <h2 class="detail-title" id="detailTitle"></h2>
+                <div class="detail-source" id="detailSource"></div>
+                <p class="detail-desc" id="detailDesc"></p>
+                <div class="detail-tags" id="detailTags"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="login-modal" style="display: none;">
+        <div class="login-overlay" onclick="handleOverlayClick()"></div>
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                    <img src="https://fibs.alp.dillingen.de/_assets/df8ce80b0eb08e1269d1391b058da758/Images/fibs-logo.svg" alt="FIBS Logo">
+                </div>
+                <button class="login-close" onclick="closeLogin()">×</button>
+            </div>
+            <div class="login-content">
+                <h1>Willkommen zurück!</h1>
+                <p>Melden Sie sich an, um Fortbildungen zu buchen</p>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="login-field">
+                        <input type="text" id="username" placeholder="Benutzername" required>
+                    </div>
+                    <div class="login-field">
+                        <input type="password" id="password" placeholder="Passwort" required>
+                    </div>
+                    <button type="submit" class="login-submit">Anmelden</button>
+                </form>
+                <div class="login-help">
+                    <p>Test-Zugang: <strong>test / test</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wussten Sie schon? Popup -->
+    <div class="wussten-popup" id="wussten-popup" style="display:none;">
+        <button class="wussten-close" onclick="closeWussten()" aria-label="Schließen">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="wussten-label">Wussten Sie schon?</div>
+        <div class="wussten-body" id="wussten-body"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="themes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
